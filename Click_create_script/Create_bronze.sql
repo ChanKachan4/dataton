@@ -34,3 +34,24 @@ CREATE TABLE IF NOT EXISTS yambda_bronze.embeddings
 )
 ENGINE = MergeTree
 ORDER BY item_id;
+
+
+INSERT INTO yambda_bronze.likes
+SELECT uid, item_id, timestamp, is_organic
+FROM file('yambda/flat/500m/likes.parquet', Parquet);
+
+INSERT INTO yambda_bronze.dislikes
+SELECT uid, item_id, timestamp, is_organic
+FROM file('yambda/flat/500m/likes.parquet', Parquet);
+
+INSERT INTO yambda_bronze.unlikes
+SELECT uid, item_id, timestamp, is_organic
+FROM file('yambda/flat/500m/likes.parquet', Parquet);
+
+INSERT INTO yambda_bronze.undislikes
+SELECT uid, item_id, timestamp, is_organic
+FROM file('yambda/flat/500m/likes.parquet', Parquet);
+
+INSERT INTO yambda_bronze.listens
+SELECT uid, item_id, timestamp, is_organic, played_ratio_pct, track_length_seconds
+FROM file('yambda/flat/500m/listens.parquet', Parquet);
