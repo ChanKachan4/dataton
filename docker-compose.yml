@@ -7,7 +7,7 @@ services:
       - "${CH_BIND_ADDRESS:-127.0.0.1}:9000:9000"
     environment:
       CLICKHOUSE_USER: ${CLICKHOUSE_USER:-default}
-      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:-}
       CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: 1
     volumes:
       - ch_data:/var/lib/clickhouse
@@ -17,5 +17,24 @@ services:
         soft: 262144
         hard: 262144
 
+  superset:
+    build: ./superset
+    container_name: yambda-superset
+    depends_on:
+      - clickhouse
+    ports:
+      - "127.0.0.1:8088:8088"
+    environment:
+      SUPERSET_SECRET_KEY: ${SUPERSET_SECRET_KEY:?задайте ключ в .env}
+    volumes:
+      - superset_home:/app/superset_home
+    command: >
+      sh -c "superset db upgrade &&
+      (superset fab create-admin --username admin --firstname Admin
+      --lastname User --email admin@example.com --password admin || true) &&
+      superset init &&
+      /app/docker/entrypoints/run-server.sh"
+
 volumes:
   ch_data:
+  superset_home:
