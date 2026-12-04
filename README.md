@@ -301,8 +301,8 @@ SQL-скрипт, который описывает сборку витрин н
 Дашборд собран в **Apache Superset** и подключён к ClickHouse. Он показывает результаты анализа из [раздела 7](#7-исследовательский-вопрос-метрики-расчёты-и-выводы) в виде графиков и таблиц.
 
 ![Общий вид дашборда](images/dashboard_first.png)
-(images/dashboard_second.png)
-(images/dashboard_third.png)
+![](images/dashboard_second.png)
+![](images/dashboard_third.png)
 
 ### 8.1. Аудитория и задача
 
